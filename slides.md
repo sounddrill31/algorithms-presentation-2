@@ -1,748 +1,341 @@
 ---
 theme: default
-background: https://images.pexels.com/photos/5473960/pexels-photo-5473960.jpeg
-class: text-center
+class: 'text-center'
 highlighter: shiki
+colorSchema: light
 lineNumbers: false
 info: |
-  ## Algorithm Fundamentals
-  Selection Sort, Bubble Sort &amp; Sequential Search
+  ## A Whirlwind Tour of Computational Theory
+  Decision Trees, P vs NP, and other fun things.
 drawings:
   persist: false
 transition: slide-left
-title: Algorithm Fundamentals
-addons:
-  - slidev-addon-cpp-runner
+title: Computational Theory Tour
+fonts:
+  sans: 'Press Start 2P'
+  mono: 'Fira Code'
 ---
 
-# Algorithm Fundamentals 🚀
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/nes.css@latest/css/nes.min.css" rel="stylesheet" />
 
-## Selection Sort • Bubble Sort • Sequential Search
-### Presentation by Souhrud Reddy<!-- • John Doe  • More People-->
 
-<div class="pt-12">
+
+# A Whirlwind Tour of Computational Theory
+
+<p class="text-sm opacity-75">By Souhrud Reddy</p>
+<div class="pt-1">
+  <p class="nes-text is-primary">Decision Trees, P vs NP, and other fun things</p>
+</div>
+
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2">
   <span @click="$slidev.nav.next" class="px-2 py-1 rounded cursor-pointer" hover="bg-white bg-opacity-10">
-    Press Space for next page <carbon:arrow-right class="inline"/>
+    <!-- Press Space for next page --><carbon:arrow-right class="inline"/>
   </span>
 </div>
-<div class="absolute bottom-4 left-4 text-xs opacity-50">
-  Photo by cottonbro studio 
-  https://www.pexels.com/photo/portrait-shot-of-a-woman-5473960/
-</div>
 
-<div class="abs-br m-6 flex gap-2">
-  <a href="https://github.com/sounddrill31/algorithms-presentation" target="_blank" alt="GitHub"
-    class="text-xl slidev-icon-btn opacity-50 !border-none !hover:text-white">
-    <carbon-logo-github />
-  </a>
-</div>
+<!--
+Presenter Notes:
+- Welcome everyone to this whirlwind tour of computational theory!
+- Today we're going on a quick journey through some fascinating concepts in computer science. We'll touch on decision trees, the P vs NP problem, and some of the challenges we face with numerical algorithms.
+- No need to be a genius, we'll keep it simple and fun. My goal is to give you a taste of these topics and hopefully spark your curiosity.
+-->
 
 ---
-layout: center
-class: text-center
-transition: slide-up
+layout: 'center'
+class: 'text-center'
 ---
 
-# Table of Contents 📚
-
-<div class="grid grid-cols-1 gap-8 pt-8">
-
-<v-click>
-
-## 🔍 Sequential Search
-<div class="text-sm opacity-75">Linear search through data</div>
-<!-- Tidbit: Reveals sequential search section -->
-</v-click>
-
-<v-click>
-
-## 🔄 Selection Sort  
-<div class="text-sm opacity-75">Finding minimum elements</div>
-<!-- Tidbit: Reveals selection sort section -->
-</v-click>
-
-<v-click>
-
-## 🫧 Bubble Sort
-<div class="text-sm opacity-75">Swapping adjacent elements</div>
-<!-- Tidbit: Reveals bubble sort section -->
-</v-click>
-
-</div>
-
----
-layout: section
----
-
-# 🔍 Sequential Search
-## Linear Search Algorithm
-<!-- Tidbit: Introduces the sequential search topic -->
-
----
-transition: slide-up
----
-
-# Sequential Search - Overview
-
-<div class="grid grid-cols-2 gap-8">
-<div>
-
-<v-click>
-
-## What is Sequential Search? 🤔
-
-- **Linear search** through data elements
-- Checks **each element** one by one
-- Stops when **target found** or **end reached**
-- Most **basic** searching algorithm
-<!-- Tidbit: Explains the definition and process -->
-</v-click>
-
-<v-click>
-
-## Key Features ✨
-- Simple to implement
-- Works on **unsorted** data
-- **O(n)** time complexity
-- **O(1)** space complexity
-<!-- Tidbit: Lists key characteristics -->
-</v-click>
-
-</div>
-
-<div class="pt-4">
+# What's a Decision Tree?
 
 ```mermaid
-graph TD
-    B{Compare} --> C{Found?}
-    C -- Yes --> D[End]
-    C -- No --> B
+graph LR
+    A[Is it raining?] -->|Yes| B(Take an umbrella)
+    A -->|No| C{Is it sunny?}
+    C -->|Yes| D[Wear sunglasses]
+    C -->|No| E[Have a great day!]
 ```
 
-</div>
-</div>
-
----
-transition: slide-up
----
-
-# Sequential Search - Visualization
- (Find `25`)
-<SequentialSearch />
-<!-- Tidbit: Displays visual animation of search -->
-
----
-transition: slide-up
-class: text-center
----
-
-# Sequential Search - C Implementation
-
-
-## C Code
-
-<div style="max-height: 70vh; overflow-y: auto;">
-
-```c {monaco-run}
-#include <stdio.h> 
-
-int sequentialSearch(int arr[], int n, int key) {
-    printf("🔍 Searching for %d in array:\n", key);
-
-    for (int i = 0; i < n; i++) {
-        printf("Step %d: Checking arr[%d] = %d\n", i+1, i, arr[i]);
-
-        if (arr[i] == key) {
-            printf("✅ Found %d at index %d!\n", key, i);
-            return i;  // Element found
-        }
-    }
-
-    printf("❌ Element %d not found in array\n", key);
-    return -1;  // Element not found
-}
-
-int main() {
-    int arr[] = {64, 34, 25, 12, 22, 11, 90};
-    int n = sizeof(arr) / sizeof(arr[0]);
-    int key = 25;
-
-    printf("Array: ");
-    for (int i = 0; i < n; i++) {
-        printf("%d ", arr[i]);
-    }
-    printf("\n\n");
-
-    int result = sequentialSearch(arr, n, key);
-
-    if (result != -1)
-        printf("\n🎉 Search successful! Element found at position %d\n", result);
-    else
-        printf("\n💔 Search failed! Element not found.\n");
-
-    return 0;
-}
-
-```
-
-<!-- The code editor may break or act up. You may need to scroll down with a mouse drag! Click away when done -->
-
-</div>
-<!-- Tidbit: Shows C code example with runnable editor -->
-
----
-transition: slide-up
----
-
-# Sequential Search - Time Complexity
-
-<div class="grid grid-cols-2 gap-8">
-
-<div>
-
-## Time Complexity Analysis ⏰
-
-### **Best Case: O(1)**
-- Element found at **first position**
-- Only **1 comparison** needed
-- **Constant time** complexity
-
-### **Average Case: O(n/2)**
-- Element found at **middle position**
-- **n/2 comparisons** on average
-- **Linear time** complexity
-
-### **Worst Case: O(n)**
-- Element at **last position** or **not found**
-- **n comparisons** needed
-- **Linear time** complexity
-
+<div class="nes-container with-title mt-16">
+  <p class="title">It's like a flowchart for making decisions!</p>
+  <p>You start at the top and answer questions to go down a path to a final choice.</p>
 </div>
 
-<div>
-
-## Space Complexity 💾
-- **O(1)** - Constant space
-- No extra space needed
-- Only uses few variables
-
-<v-click>
-
-## When to Use? 🤔
-- **Small datasets**
-- **Unsorted data**
-- **Simple implementation** needed
-- **Memory constraints**
-<!-- Tidbit: Suggests practical applications -->
-</v-click>
-
-<v-click>
-<div class="bg-yellow-100 dark:bg-yellow-900 p-4 rounded-lg mt-4">
-<div class="text-sm font-semibold">💡 Pro Tip</div>
-<div class="text-sm">Use binary search for sorted arrays - O(log n) complexity!</div>
-</div>
-<!-- Tidbit: Provides alternative algorithm tip -->
-</v-click>
-
-</div>
-</div>
+<!--
+Presenter Notes:
+- Let's start with something practical: decision trees.
+- Think of it as a game of 20 questions. You have a starting point, and each question you answer leads you down a different path.
+- Each node in the tree represents a question, and each branch represents an answer. The leaves of the tree are the final decisions or outcomes.
+- This simple structure is incredibly powerful and is used extensively in machine learning for classification tasks. For example, a decision tree could be used to classify emails as spam or not spam.
+-->
 
 ---
-layout: section
+layout: 'two-cols-header'
 ---
 
-# 🔄 Selection Sort
-## Finding the Minimum Element
-<!-- Tidbit: Introduces selection sort topic -->
+# Decision Tree in C (a simple one!)
 
----
-transition: slide-up
----
-
-# Selection Sort - Overview
-
-<div class="grid grid-cols-2 gap-8">
-<div>
-
-<v-click>
-
-## What is Selection Sort? 🤔
-
-- **Divide** array into sorted and unsorted parts
-- **Find minimum** element from unsorted part
-- **Swap** it with first unsorted element
-- **Repeat** until entire array is sorted
-<!-- Tidbit: Describes the sorting mechanism -->
-</v-click>
-
-<v-click>
-
-## Key Features ✨
-- **In-place** sorting algorithm
-- **Not stable** (changes relative order)
-- **O(n²)** time complexity
-- **O(1)** space complexity
-<!-- Tidbit: Highlights main features -->
-</v-click>
-
-</div>
-
-<div class="pt-4">
-
-```mermaid
-graph TD
-    B[Find min] --> C[Swap]
-    C --> D{Sorted?}
-    D -- No --> B
-```
-
-</div>
-</div>
-
----
-transition: slide-up
----
-
-# Selection Sort - Visualization
-
-<SelectionSort />
-<!-- Tidbit: Shows visual sorting animation -->
-
----
-transition: slide-up
-class: text-center
----
-
-# Selection Sort - C Implementation
-
-<div style="max-height: 70vh; overflow-y: auto;">
-
-```c {monaco-run}
-#include <stdio.h> 
-
-void swap(int* a, int* b) {
-    int temp = *a;
-    *a = *b;
-    *b = temp;
-}
-
-void selectionSort(int arr[], int n) {
-    printf("🔄 Starting Selection Sort:\n");
-
-    for (int i = 0; i < n-1; i++) {
-
-        int min_idx = i;
-
-        // Find the minimum element in remaining unsorted array
-        for (int j = i+1; j < n; j++) {
-            if (arr[j] < arr[min_idx])
-                min_idx = j;
-        }
-
-        // Swap the found minimum element with the first element
-        if (min_idx != i) {
-            printf("Pass %d: Swapping %d with %d\n", i+1, arr[i], arr[min_idx]);
-            swap(&arr[min_idx], &arr[i]);
-        }
-
-        // Print current state
-        printf("After pass %d: ", i+1);
-        for (int k = 0; k < n; k++) {
-            printf("%d ", arr[k]);
-        }
-        printf("\n");
-    }
-}
-
-int main() {
-    int arr[] = {64, 25, 12, 22, 11};
-    int n = sizeof(arr)/sizeof(arr[0]);
-
-    printf("Original array: ");
-    for (int i = 0; i < n; i++) {
-        printf("%d ", arr[i]);
-    }
-    printf("\n\n");
-
-    selectionSort(arr, n);
-
-    printf("\n✅ Sorted array: ");
-    for (int i = 0; i < n; i++) {
-        printf("%d ", arr[i]);
-    }
-    printf("\n");
-
-    return 0;
-}
-
-```
-
-</div>
-<!-- Tidbit: Presents C code with interactive editor -->
-
----
-transition: slide-up
----
-
-# Selection Sort - Time Complexity
-
-<div class="grid grid-cols-2 gap-8">
-
-<div>
-
-## Time Complexity Analysis ⏰
-
-### **All Cases: O(n²)**
-- **Best Case: O(n²)** - Even if sorted
-- **Average Case: O(n²)** - Random order
-- **Worst Case: O(n²)** - Reverse sorted
-
-### Why O(n²)? 🤔
-- **Outer loop:** runs n-1 times
-- **Inner loop:** runs n-i-1 times
-- **Total comparisons:** n(n-1)/2
-
-### Space Complexity 💾
-- **O(1)** - Constant space
-- **In-place** sorting algorithm
-- Only uses temporary variables
-
-</div>
-
-<div>
-
-<v-click>
-
-## Advantages ✅
-- **Simple** implementation
-- **In-place** sorting
-- **Minimum swaps** - O(n) swaps
-- **Works** with any data type
-<!-- Tidbit: Lists advantages -->
-</v-click>
-
-<v-click>
-
-## Disadvantages ❌
-- **Slow** for large datasets
-- **Not stable** sorting
-- **Always O(n²)** - no best case optimization
-<!-- Tidbit: Lists disadvantages -->
-</v-click>
-
-</div>
-</div>
-
----
-layout: section
----
-
-# 🫧 Bubble Sort
-## Swapping Adjacent Elements
-<!-- Tidbit: Introduces bubble sort topic -->
-
----
-transition: slide-up
----
-
-# Bubble Sort - Overview
-
-<div class="grid grid-cols-2 gap-8">
-<div>
-
-<v-click>
-
-## What is Bubble Sort? 🤔
-
-- **Compare** adjacent elements
-- **Swap** if they are in wrong order
-- **Largest element** bubbles to the end
-- **Repeat** until no swaps needed
-<!-- Tidbit: Explains the bubbling process -->
-</v-click>
-
-<v-click>
-
-## Key Features ✨
-- **Simple** to understand
-- **Stable** sorting algorithm
-- **In-place** sorting
-- **Adaptive** - O(n) best case
-<!-- Tidbit: Outlines key attributes -->
-</v-click>
-
-</div>
-
-<div class="pt-4">
-
-```mermaid
-graph TD
-    B{a > b?} -- Yes --> C[Swap]
-    B -- No --> B
-    C --> B
-```
-
-</div>
-</div>
-
----
-transition: slide-up
----
-
-# Bubble Sort - Visualization
-
-<BubbleSort />
-<!-- Tidbit: Displays visual bubbling animation -->
-
----
-transition: slide-up
-class: text-center
----
-
-# Bubble Sort - C Implementation
-
-<div style="max-height: 60vh; overflow-y: auto;">
-
-```c {monaco-run}
-#include <stdio.h> 
-
-void bubbleSort(int arr[], int n) {
-    printf("🫧 Starting Bubble Sort:\n");
-
-    for (int i = 0; i < n-1; i++) {
-        int swapped = 0;  // Flag to check if any swap occurred
-
-        printf("\nPass %d:\n", i+1);
-
-        for (int j = 0; j < n-i-1; j++) {
-            printf("  Comparing %d and %d: ", arr[j], arr[j+1]);
-
-            if (arr[j] > arr[j+1]) {
-                // Swap arr[j] and arr[j+1]
-                int temp = arr[j];
-                arr[j] = arr[j+1];
-                arr[j+1] = temp;
-                swapped = 1;
-                printf("Swapped! ↔️\n");
-            } else {
-                printf("No swap needed ✓\n");
-            }
-        }
-
-        // Print array after each pass
-        printf("  After pass %d: ", i+1);
-        for (int k = 0; k < n; k++) {
-            printf("%d ", arr[k]);
-        }
-        printf("\n");
-
-        // If no swapping occurred, array is sorted
-        if (swapped == 0) {
-            printf("🎉 No swaps needed - Array is sorted!\n");
-            break;
-        }
-    }
-}
-
-int main() {
-    int arr[] = {64, 34, 25, 12, 22, 11, 90};
-    int n = sizeof(arr)/sizeof(arr[0]);
-
-    printf("Original array: ");
-    for (int i = 0; i < n; i++) {
-        printf("%d ", arr[i]);
-    }
-    printf("\n");
-
-    bubbleSort(arr, n);
-
-    printf("\n✅ Final sorted array: ");
-    for (int i = 0; i < n; i++) {
-        printf("%d ", arr[i]);
-    }
-    printf("\n");
-
-    return 0;
-}
-
-```
-
-</div>
-<!-- Tidbit: Shows C code with step-by-step output -->
-
----
-transition: slide-up
-layout: two-cols-header
----
-
-# Bubble Sort - Time Complexity
+Here's a basic idea of how a decision tree might look in code. No pointers, as promised :D
 
 ::left::
 
-## Time Complexity Analysis ⏰
+<div class="nes-container is-dark" style="max-height: 50vh; overflow-y: auto; text-align: left; max-width:40vw;">
 
-### **Best Case: O(n)**
-- Array **already sorted**
-- Only **one pass** needed
-- **Linear time** with optimization
+```c
+#include <stdio.h>
 
-### **Average Case: O(n²)**
-- **Random order** elements
-- **n(n-1)/2** comparisons
-- **Quadratic time** complexity
+// This function simulates a simple decision tree
+void should_i_go_to_the_beach(int temperature, int is_sunny) {
+    printf("Temperature is %d°F and is_sunny is %d\n\n", temperature, is_sunny);
 
-### **Worst Case: O(n²)**
-- Array **reverse sorted**
-- **Maximum swaps** needed
-- **n(n-1)/2** comparisons and swaps
-
-::right:: 
-
-## Space Complexity 💾
-- **O(1)** - Constant space
-- **In-place** sorting algorithm
-- Only uses temporary variables
-
-<v-click>
-
-### Advantages ✅
-- **Simple** to understand and implement
-- **Stable** sorting algorithm
-- **Adaptive** - optimized for sorted data
-- **In-place** sorting
-<!-- Tidbit: Details advantages -->
-</v-click>
-
-<v-click>
-
-### Disadvantages ❌
-- **Inefficient** for large datasets
-- **O(n²)** average and worst case
-- **Too many** comparisons and swaps
-<!-- Tidbit: Details disadvantages -->
-</v-click>
-
----
-layout: center
-transition: slide-up
----
-
-# Algorithm Comparison Table
-
-<div class="overflow-x-auto">
-
-| Algorithm | Best Case | Average Case | Worst Case | Space | Stable | In-Place |
-|-----------|-----------|--------------|------------|-------|--------|----------|
-| **Sequential Search** | O(1) | O(n/2) | O(n) | O(1) | N/A | ✅ |
-| **Selection Sort** | O(n²) | O(n²) | O(n²) | O(1) | ❌ | ✅ |
-| **Bubble Sort** | O(n) | O(n²) | O(n²) | O(1) | ✅ | ✅ |
-
-</div>
-
-<div class="mt-8 grid grid-cols-3 gap-4 text-sm">
-
-<v-click>
-<div class="bg-blue-100 dark:bg-blue-900 p-4 rounded-lg">
-<div class="font-semibold text-blue-800 dark:text-blue-200">Sequential Search</div>
-<div>Best for unsorted data and small datasets</div>
-</div>
-<!-- Tidbit: Summarizes sequential search -->
-</v-click>
-
-<v-click>
-<div class="bg-green-100 dark:bg-green-900 p-4 rounded-lg">
-<div class="font-semibold text-green-800 dark:text-green-200">Selection Sort</div>
-<div>Minimizes swaps, good for memory-constrained systems</div>
-</div>
-<!-- Tidbit: Summarizes selection sort -->
-</v-click>
-
-<v-click>
-<div class="bg-purple-100 dark:bg-purple-900 p-4 rounded-lg">
-<div class="font-semibold text-purple-800 dark:text-purple-200">Bubble Sort</div>
-<div>Educational purposes, stable and adaptive</div>
-</div>
-<!-- Tidbit: Summarizes bubble sort -->
-</v-click>
-
-</div>
-
----
-layout: center
-class: text-center
-transition: slide-up
----
-
-# 🎉 Conclusion
-
-<div class="text-6xl animate-bounce">
-  🚀
-</div>
-
-<div class="mt-8 text-2xl font-bold">
-  Algorithm Mastery Achieved!
-</div>
-
-<div class="mt-4 text-lg opacity-75">
-  Sequential Search • Selection Sort • Bubble Sort
-</div>
-
-<div class="mt-8 grid grid-cols-3 gap-8">
-  <div class="animate-pulse">
-    <div class="text-4xl">🔍</div>
-    <div class="text-sm mt-2">O(n) Search</div>
-  </div>
-  <div class="animate-pulse" style="animation-delay: 0.5s">
-    <div class="text-4xl">🔄</div>
-    <div class="text-sm mt-2">O(n²) Selection</div>
-  </div>
-  <div class="animate-pulse" style="animation-delay: 1s">
-    <div class="text-4xl">🫧</div>
-    <div class="text-sm mt-2">O(n²) Bubble</div>
-  </div>
-</div>
-<!-- Tidbit: Wraps up with animated summary -->
-
----
-layout: center
-transition: slide-up
----
-
-# Thank You! 🙏
-<div class="text-center">
-  <div class="text-xl mb-4">Questions? 🤔</div>
-
-  <div class="grid grid-cols-2 gap-8 mt-8">
-    <div>
-      <h3 class="text-lg font-semibold mb-2">Key Takeaways</h3>
-      <ul class="text-sm text-left space-y-1">
-        <li>✅ Sequential search is simple but O(n)</li>
-        <li>✅ Selection sort minimizes swaps</li>
-        <li>✅ Bubble sort is stable and educational</li>
-        <li>✅ Choose algorithm based on requirements</li>
-      </ul>
-    </div>
-    <div>
-      <h3 class="text-lg font-semibold mb-2">Next Steps</h3>
-      <ul class="text-sm text-left space-y-1">
-        <li>🚀 Learn Binary Search O(log n)</li>
-        <li>🚀 Explore Quick Sort O(n log n)</li>
-        <li>🚀 Study Merge Sort O(n log n)</li>
-        <li>🚀 Understand Hash Tables O(1)</li>
-      </ul>
-    </div>
-  </div>
-</div>
-
-<div class="absolute bottom-4 left-4 text-xs opacity-50">
-  Created with Slidev + Monaco Editor
-</div>
-<!-- Tidbit: Ends with Q&A and future topics -->
-
-<style>
-/* custom.css */
-.monaco-wrap, .monaco-wrap > div {
-  margin: 0 !important;
-  padding: 0 !important;
+    if (temperature > 70) {
+        if (is_sunny == 1) {
+            printf("✅ Heck yeah! Go to the beach!\n");
+        } else {
+            printf("🤔 It's warm, but not sunny. Maybe a walk instead?\n");
+        }
+    } else {
+        printf("❌ Nah, it's too cold for the beach.\n");
+    }
 }
-</style>
+
+int main() {
+    // What if it's 80°F and sunny?
+    should_i_go_to_the_beach(80, 1);
+
+    // What if it's 60°F and sunny?
+    should_i_go_to_the_beach(60, 1);
+
+    return 0;
+}
+```
+
+</div>
+
+::right::
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://www.jdoodle.com/ia/1MOi" alt="QR Code to Jdoodle" class="w-full h-auto" style="image-rendering: pixelated;"> 
+
+
+<!--
+Presenter Notes:
+- Now, let's see how this looks in code. This is a very simple example in C.
+- We have a function that decides whether to go to the beach based on temperature and whether it's sunny.
+- The nested if-else statements form the branches of our decision tree.
+- Real-world decision trees can have many more branches and be much more complex, often generated automatically from data. But the core logic is the same.
+-->
+
+---
+class: 'text-center'
+---
+
+### Decision Tree in C (JDoodle)
+
+<div class="nes-container is-dark" style="max-height: 70vh; overflow-y: auto; text-align: left;">
+
+<iframe src="https://www.jdoodle.com/ia/1MOi" width="100%" height="400px" frameborder="0" allowfullscreen></iframe> 
+
+
+</div>
+<!-- 
+Presenter Notes:
+- We will use a website called Jdoodle to run the code
+-->
+
+---
+layout: 'center'
+class: 'text-center'
+---
+
+# P vs NP: The Million Dollar Question
+
+<i class="nes-icon question is-large"></i>
+
+<v-clicks>
+
+<div class="nes-container is-dark with-title mt-4">
+  <p class="title">P Problems</p>
+  <p>Problems that are <span class="nes-text is-success">easy to solve</span>. A computer can find a solution quickly.</p>
+</div>
+
+<div class="nes-container is-dark with-title mt-4">
+  <p class="title">NP Problems</p>
+  <p>Problems where a given solution is <span class="nes-text is-warning">easy to check</span>, but finding a solution might be very hard.</p>
+</div>
+
+</v-clicks>
+
+<p class="mt-4">The big question is: If a solution is easy to check, is it also easy to find? (P == NP?)</p>
+
+<!--
+Presenter Notes:
+- Now for a big one: P vs NP. This is one of the most famous unsolved problems in all of computer science and mathematics.
+- The Clay Mathematics Institute has offered a $1,000,000 prize for a correct proof.
+- 'P' stands for polynomial time. These are problems that are "easy" for a computer to solve. The time it takes to solve the problem doesn't grow too quickly as the input size increases.
+- 'NP' stands for nondeterministic polynomial time. These are problems where it's "easy" to check if a given solution is correct.
+- The question is whether these two classes of problems are the same. Most experts believe that P does not equal NP, but no one has been able to prove it.
+-->
+
+---
+layout: 'center'
+class: 'text-center'
+---
+
+# P, NP, and NP-Complete
+
+This is how computer scientists *think* these problem classes are related.
+
+```mermaid
+graph LR
+    subgraph NP
+        P
+    end
+    subgraph NP-Complete
+    end
+    NP-Complete -- "The hardest problems in NP" --> NP
+```
+
+<div class="grid grid-cols-3 gap-4 mt-4">
+  <div class="nes-container is-dark">
+    <p><span class="nes-text is-success">P</span>: Solvable quickly.</p>
+  </div>
+  <div class="nes-container is-dark">
+    <p><span class="nes-text is-warning">NP</span>: Verifiable quickly.</p>
+  </div>
+  <div class="nes-container is-dark">
+    <p><span class="nes-text is-error">NP-Complete</span>: If you solve one, you can solve them all.</p>
+  </div>
+</div>
+
+<!--
+Presenter Notes:
+- This diagram shows the presumed relationship between these complexity classes.
+- P is a subset of NP. If a problem is easy to solve, it's also easy to check a solution. You can just solve it and see if you get the same answer.
+- NP-Complete problems are the "hardest" problems in NP. They have a special property: if you could find a fast algorithm for any single NP-Complete problem, you could use it to solve all problems in NP quickly.
+- This would mean that P = NP, which would have massive implications for cryptography, logistics, and many other fields.
+-->
+
+---
+layout: 'two-cols-header'
+---
+
+#### Examples of P, NP, NP-Complete
+
+### <span class="nes-text is-error">NP-Complete<i class="nes-icon star is-small"></i></span>
+<div class="nes-container is-dark with-title">
+<p class="title">The Hardest</p>
+<ul class="nes-list is-disc">
+  <li>Traveling Salesperson</li>
+  <li>Knapsack Problem</li>
+</ul>
+</div>
+
+
+::left::
+
+### <span class="nes-text is-success">P <i class="nes-icon trophy is-small"></i></span>
+<div class="nes-container is-dark with-title">
+<p class="title">Easy</p>
+<ul class="nes-list is-disc">
+  <li>Sorting a list</li>
+  <li>Searching a list</li>
+  <li>Shortest path in a city</li>
+</ul>
+</div>
+
+::right::
+
+### <span class="nes-text is-warning">NP <i class="nes-icon like is-small"></i></span>
+<div class="nes-container is-dark with-title">
+<p class="title">Hard to solve, easy to check</p>
+<ul class="nes-list is-disc">
+  <li>Sudoku</li>
+  <li>Factoring large numbers</li>
+</ul>
+</div>
+
+
+<!--
+Presenter Notes:
+- Let's look at some concrete examples.
+- In P, we have problems like sorting a list or finding the shortest path between two points on a map. These are things computers are very good at.
+- In NP, we have problems like Sudoku. It can be very hard to find the solution, but if someone gives you a completed grid, it's easy to check if it's correct. Factoring large numbers is another example, and the difficulty of this problem is the basis of modern cryptography.
+- In NP-Complete, we have the real monsters. The Traveling Salesperson Problem asks for the shortest possible route that visits a set of cities and returns to the origin. The Knapsack Problem involves filling a knapsack with the most valuable items without exceeding a weight limit.
+-->
+
+---
+layout: 'center'
+---
+
+# Challenges of Numerical Algorithms
+
+<div class="nes-container is-dark with-title">
+  <p class="title">Why math on computers can be tricky...</p>
+  <ul class="nes-list is-disc">
+    <v-clicks>
+    <li><span class="nes-text is-primary">Precision & Round-off Errors:</span> Computers can't store all numbers perfectly. Tiny errors can add up!</li>
+    <li><span class="nes-text is-warning">Stability:</span> Some algorithms are very sensitive to small changes in the input. A tiny change can lead to a huge, wrong answer.</li>
+    <li><span class="nes-text is-error">Garbage In, Garbage Out:</span> The algorithm is only as good as the data you give it.</li>
+    </v-clicks>
+  </ul>
+</div>
+
+<!--
+Presenter Notes:
+- Finally, let's touch on some of the challenges of numerical algorithms.
+- Computers use a finite number of bits to represent numbers, which means they can't store most numbers with perfect precision. This leads to small round-off errors. In a long calculation, these tiny errors can accumulate and lead to a significantly wrong answer.
+- Some algorithms are "unstable," meaning that small changes in the input can cause massive changes in the output. This is a huge problem in scientific computing and engineering.
+- And, of course, the classic principle of "Garbage In, Garbage Out." An algorithm can be perfectly designed, but if you feed it bad data, you'll get a bad result.
+-->
+
+---
+layout: 'center'
+---
+
+# Key Takeaways
+
+<div class="nes-container is-dark">
+  <ul class="nes-list is-star">
+    <li>Decision Trees are simple but powerful tools for classification.</li>
+    <li>P vs NP is a fundamental question about the nature of computation.</li>
+    <li>Numerical algorithms require careful handling of errors and stability.</li>
+  </ul>
+</div>
+
+<div class="flex justify-center mt-8">
+  <i class="nes-kirby"></i>
+  <i class="nes-kirby"></i>
+  <i class="nes-kirby"></i>
+</div>
+
+<!--
+Presenter Notes:
+- So, to recap our whirlwind tour:
+- We saw that decision trees are a simple and intuitive way to model decisions, with broad applications in machine learning.
+- We touched on the P vs NP problem, a deep and fundamental question about the limits of computation.
+- And we briefly looked at some of the practical challenges of doing math on computers.
+- These are just the tips of some very big icebergs. I hope this has sparked your curiosity to learn more!
+-->
+
+---
+layout: 'center'
+class: 'text-center'
+---
+
+# Thank You!
+
+<p class="nes-text is-primary">Any Questions?</p>
+
+<div class="mt-8">
+  <i class="nes-octocat animate"></i>
+</div>
+
+<div class="absolute bottom-4 right-4 text-xs opacity-50">
+  Made with Slidev, NES.CSS & <i class="nes-icon heart is-small"></i>
+</div>
+
+<!--
+Presenter Notes:
+- That's all I have for you today. Thanks for your attention!
+- I'm happy to answer any questions you might have.
+- Don't be shy! There are no stupid questions.
+-->

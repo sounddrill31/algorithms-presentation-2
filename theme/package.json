@@ -1,0 +1,9 @@
+{
+  "name": "slidev-theme-8bitcn",
+  "version": "1.0.0",
+  "slidev": {
+    "defaults": {
+      "colorSchema": "light"
+    }
+  }
+}

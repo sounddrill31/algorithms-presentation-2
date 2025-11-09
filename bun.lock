@@ -1,5 +1,6 @@
 {
   "lockfileVersion": 1,
+  "configVersion": 0,
   "workspaces": {
     "": {
       "name": "presentation",
@@ -7,7 +8,6 @@
         "@slidev/cli": "^52.1.0",
         "@slidev/theme-default": "latest",
         "@slidev/theme-seriph": "latest",
-        "slidev-addon-cpp-runner": "^0.1.2",
         "vue": "^3.5.18",
       },
     },
@@ -1132,8 +1132,6 @@
     "sirv": ["sirv@3.0.2", "", { "dependencies": { "@polka/url": "^1.0.0-next.24", "mrmime": "^2.0.0", "totalist": "^3.0.0" } }, "sha512-2wcC/oGxHis/BoHkkPwldgiPSYcpZK3JU28WoMVv55yHJgcZ8rlXvuG9iZggz+sU1d4bRgIGASwyWqjxu3FM0g=="],
 
     "sisteransi": ["sisteransi@1.0.5", "", {}, "sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg=="],
-
-    "slidev-addon-cpp-runner": ["slidev-addon-cpp-runner@0.1.2", "", {}, "sha512-OZ3ltIXNeATaMKf44UE2mDEC7sdlkNIVs57uByVSM4WT3WusIc2Dx5V/CNUN3IVFu5octrLtaOm83ErEX+Olkw=="],
 
     "source-map-js": ["source-map-js@1.2.1", "", {}, "sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA=="],
 
